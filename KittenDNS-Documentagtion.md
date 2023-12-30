@@ -8,10 +8,29 @@ Hopefully, this short documentation helps you get started "really quickly"
 
 Table of Content
 ================
-
+- [Features](#features)
+  - [Supported Resolutions](#supportedresolutions)
+- [Concepts](#concetps)
+  - [Canonicalized Hosts](#canonicalizedhosts)
+  - [Special Hosts](#specialhosts)
+- [The Configuration File](#theconfigurationfile)
+  - [Global Configuration](#globalconfiguration)
+  - [Zone configuration](#zoneconfiguration)
+  - [Authoritative zone section](#authoritativezonesection)
+  - [Zone entries](#zoneentries)
+    - [IP v4 and IP v6 records](#ipv4andipv6records)
+    - [Aliases/Canonical Names](#aliasescanonicalnames)
+    - [Service Discovery records](#servicediscoveryrecords)
+  - [Email Servers](#emailservers)
+  - [Name Servers](#nameservers)
+- [The Rule Engine](#theruleengine)
+- [Plugins](#plugins)
+  - [Plugin invocation](#plugininvocation)
+  - [The JavaScript plugin](#thejavascriptplugin)
 
 
 # Features
+<a name="features"/>
 
 KittenDNS supports _**many types of resolutions**_, and its configuration addresses these varied resources with a _**very approachable syntax**_.
 
@@ -20,6 +39,7 @@ This syntax even lets you create rules using _**English expressions**_.
 If, however, these rules are not enough to customize its behavior, you can use _**plugins**_, including a full _**JavaScript**_ interpreter.
 
 ## (Currently) supported resolutions
+<a name="supportedresolutions"/>
 
 - ip v4 addresses(`A`)
 - ip v6 addresses (`AAAA`)
@@ -29,9 +49,12 @@ If, however, these rules are not enough to customize its behavior, you can use _
 - Service Discovery (`SRV`)
 - Text (`TXT`)
 
+
 # Concepts
+<a name="concepts"/>
 
 ## Canonicalized hosts
+<a name="canonicalizedhosts"/>
 
 A host can be provided, in the configuration, either as a simple name (e.g. `server1`), or a fully qualified entry (e.g. `server1.example.com`)
 
@@ -42,14 +65,17 @@ For instance, `server1` will become `server1.example.com`
 If a fully qualified entry is provided, it will not be canonicalized.
 
 ## Special hosts
+<a name="specialhosts"/>
 
 `@`: this host entry represents the zone name's resolution itself; for instance, it lets us resolve "example.com" to an IP address
 
 `*`: a "catch-all" entry that will resolve any otherwise unconfigured hostname in the zone
 
 # The Configuration File
+<a name="theconfigurationfile"/>
 
 ## Global Configuration
+<a name="globalconfiguration"/>
 
 The `[settings]` section.
 
@@ -64,6 +90,7 @@ Note that, in a plugin's configuration, you can add the plugin configuration its
 - `parent.address`: a recursive parent for non-authoritative responses
 
 ## Zone configuration
+<a name="#zoneconfiguration"/>
 
 The `[[zone]]` sections.
 
@@ -77,6 +104,7 @@ Time To Leave. This tells the processes querying the server that they do not nee
 Unfortunately, other name servers may or may not decide to obey this. For instance, some home internet providers will increase the cache duration dramatically.
 
 ## Authoritative zone section
+<a name="#authoritativezonesection"/>
 
 The `[zone.auth]` subsection.
 
@@ -85,12 +113,14 @@ This is the "Start of Authority (`SOA`)" record. It is used to specific the host
 Any time a change is made to the zone definition, the serial number should be updated.
 
 ## Zone entries
+<a name="#zoneentries"/>
 
 The many `[[zone.record]]` subections.
 
 Where most of the information pertaining the the zone's mapping is found. The record type will be determined based on which variables are configured.
 
 ### IP v4 and IP v6 records
+<a name="#ipv4andipv6records"/>
 
 - `host`: name of  the entry being resolved.
 - `ipv4`: a `A` entry, denotes an IP version 4 address
@@ -99,11 +129,13 @@ Where most of the information pertaining the the zone's mapping is found. The re
 - `ipv6s`: an array of 'ip v6' resolutions
 
 ### Aliases/Canonical Names
+<a name="aliasescanonicalnames"/>
 
 - `host`: name of  the entry being resolve.
 - `aliased`: the record this record is aliasing
 
 ### Service Discovery records
+<a name="#servicediscoveryrecords"/>
 
 - `srv`: service name, e.g. "sip"
 - `proto`: protocol, e.g. "tcp"
@@ -114,6 +146,7 @@ Where most of the information pertaining the the zone's mapping is found. The re
 - `noservice`: when true, indicates this service is definitely not available in this zone; incompatible with `target` and `port`
 
 ## Email Servers
+<a name="#emailservers"/>
 
 The special type `[[zone.mailer]]` subsections.
 
@@ -122,6 +155,7 @@ The special type `[[zone.mailer]]` subsections.
 - `nomailer`: when true, indicates this zone definitely does not provide email services; incompatible with other mailer definitions
 
 ## Name Servers
+<a name="#nameservers"/>
 
 The special type `[[zone.nameserver]]` subections.
 
@@ -147,6 +181,7 @@ In this example, we are declaring that requests for hosts in the `sub.example.co
 If you are resolving a domain using KittenDNS, but delegating one of its sub-domains' resolution to other servers, it is important to specify those servers in the domain's zone configuration.
 
 # The Rule Engine
+<a name="#theruleengine"/>
 
 Rules use a simple language to provide customized responses.
 
@@ -168,6 +203,7 @@ action = "rewrite '142.250.189.14'"
 ```
 
 # Plugins
+<a name="#plugins"/>
 
 KittenDNS supports go plugins. In fact, it comes with a couple default plugins:
 - an example plugins, demonstrating how responses can be manipulated, for instance based on the requester's ip address
@@ -182,6 +218,7 @@ In the configuration file, supported plugin settings are:
 - `monitor`: additional files to monitor, to trigger a reload of the configuration
 
 ## Plugin invocation
+<a name="#plugininvocation"/>
 
 The plugin's `prehandler` and `posthandler` functions will be invoked respectively before, and after KittenDNS prepares a response to a request.
 
@@ -209,6 +246,7 @@ type Update struct {
 - `Stop`, when `true`, has the same meaning, with the additional intent that we should not process any more plugins after this one
 
 ## The JavaScript plugin
+<a name="#thejavascriptplugin"/>
 
 This plugin registers with KittenDNS to manipulate both requests and responses.
 
