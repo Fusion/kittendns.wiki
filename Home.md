@@ -6,8 +6,9 @@ KittenDNS is really fast, really easy to roll out, really portable, and really e
 
 Hopefully, this short documentation helps you get started "really quickly"
 
-Table of Content
-================
+<details>
+<summary>Table of Content</summary>
+
 - [Features](#features)
   - [Supported Resolutions](#supportedresolutions)
 - [Concepts](#concetps)
@@ -28,6 +29,7 @@ Table of Content
   - [Plugin invocation](#plugininvocation)
   - [The JavaScript plugin](#thejavascriptplugin)
 
+</details>
 
 # Features
 <a name="features"/>
