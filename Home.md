@@ -28,6 +28,7 @@ Hopefully, this short documentation helps you get started "really quickly"
 - [Plugins](#plugins)
   - [Plugin invocation](#plugininvocation)
   - [The JavaScript plugin](#thejavascriptplugin)
+- [RFC2136 and LetsEncrypt compatibility](#rfc2136)
 
 </details>
 
@@ -50,7 +51,6 @@ If, however, these rules are not enough to customize its behavior, you can use _
 - Name Servers (`NS`)
 - Service Discovery (`SRV`)
 - Text (`TXT`)
-
 
 # Concepts
 <a name="concepts"/>
@@ -316,3 +316,18 @@ This short, contrived example, will, for no obvious reason, reply that any host 
 
 Note how we are pre-empting actual resolution, since we are running this code in the `pre` stage, and return `Stop` as `true`
 
+# RFC2136 and LetsEncrypt compatibility
+<a name="#rfc2136"/>
+
+It is possible to run e.g. `certbot` and use this software to automatically provide the answers that LetsEncrypt needs to validate that it can deliver a certificate for a given domain:
+
+```
+certbot certonly --test-cert -m you@example.com \
+    --config-dir . --work-dir . --logs-dir . \
+    --dns-rfc2136 \
+    --dns-rfc2136-propagation-seconds 5 \
+    --dns-rfc2136-credentials=secrets.ini \
+    -d yourhost.example.com
+```
+
+Note: remove `--test-cert` to get a production certificate.
