@@ -101,7 +101,7 @@ The `[[zone]]` sections.
 
 A note on `TTL`:
 
-Time To Leave. This tells the processes querying the server that they do not need to check for this record again until this value has expired.
+Time To Live. This tells the processes querying the server that they do not need to check for this record again until this value has expired.
 
 Unfortunately, other name servers may or may not decide to obey this. For instance, some home internet providers will increase the cache duration dramatically.
 
